@@ -1411,7 +1411,7 @@ cmd_session_info() {
   python3 "$LIB/session_info.py" "$1"
 }
 
-# Whisper (whisper.cpp v1.9.5, whisper_full_with_state) primes each 30 s window
+# Whisper (whisper.cpp v1.9.6, whisper_full_with_state) primes each 30 s window
 # with at most 223 tokens of prompt, keeping the END of a longer one: names at
 # the start of an over-long list are dropped without a word. Tokens aren't
 # counted here (that needs Whisper's tokenizer); 3 characters per token is a
