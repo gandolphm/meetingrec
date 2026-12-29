@@ -185,7 +185,7 @@ def track_timelines(session, names):
     """Each track's map from a place in its file to seconds of capture.
 
     A track that lost audio while recording is shorter than the time it covers
-    (ffmpeg drops microphone buffers at 48 kHz: about 11% of a call). A line 20
+    (ffmpeg before 9.1 drops microphone buffers at 48 kHz: about 11% of a call). A line 20
     minutes into such a file was said 22 or 23 minutes into the call, and the
     error grows from nothing at the start, so no single shift fixes it.
     meetingrec measures the map at stop and stores it only for a track that

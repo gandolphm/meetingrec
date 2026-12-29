@@ -5,10 +5,12 @@
 # Run by .github/workflows/build-ffmpeg.yml, and by hand to try a new version.
 # Writes OUTDIR/ffmpeg, OUTDIR/LICENSE-ffmpeg.txt and a copy of each patch.
 #
-# FFmpeg's source is changed by the ffmpeg-*.patch files beside this script,
-# and by nothing else. Each one says at its top what it fixes and why. A patch
-# that no longer applies stops the build: read what changed in FFmpeg before
-# touching it, because the fix may have arrived there, or moved.
+# FFmpeg's source is built as it is, unless there are ffmpeg-*.patch files beside
+# this script; nothing else changes it. There are none now: the one meetingrec
+# carried on 9.0.2, for lost microphone audio, was dropped when 9.1 fixed that.
+# A new one should say at its top what it fixes and why. A patch that no longer
+# applies stops the build: read what changed in FFmpeg before touching it,
+# because the fix may have arrived there, or moved.
 #
 # Everything meetingrec asks of ffmpeg is built in: microphone capture
 # (avfoundation), raw and WAV audio, resampling, the silencedetect filter, and

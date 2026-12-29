@@ -32,13 +32,12 @@ AUDIOTEE_SHA256="43d4f65c4da39c1d6aa2801e19e0b5bcdf382576aa8df61c6d7acba0b17bd4f
 # Change a version together with its SHA-256, after running the Action for it.
 #
 # FFMPEG_BUILD is meetingrec's own build number of that ffmpeg version, and part
-# of the release's name (ffmpeg-9.0.2-2). Raise it, and run the Action, whenever
+# of the release's name (ffmpeg-9.1-1). Raise it, and run the Action, whenever
 # .engine/tools/build-ffmpeg.sh or a patch beside it changes; set it back to 1
-# for a new FFMPEG_VERSION. Build 1 of 9.0.2 was FFmpeg's source as it is; from
-# build 2 it carries ffmpeg-avfoundation-audio-queue.patch, without which a
-# microphone at 44.1 or 48 kHz loses 7% to 11% of its audio.
-FFMPEG_VERSION="9.0.2"
-FFMPEG_BUILD="2"
+# for a new FFMPEG_VERSION. Don't go below 9.1: before it, FFmpeg loses 7% to
+# 11% of the audio from a microphone at 44.1 or 48 kHz.
+FFMPEG_VERSION="9.1"
+FFMPEG_BUILD="1"
 FFMPEG_SHA256="4e35b78735ad8089c9770029315d7a519e079dd5d9979358a2c2e0ae34946f2c"
 WHISPER_CPP_VERSION="v1.9.5"
 WHISPER_CLI_SHA256="6db71de03c6266947dbfcf92fea691624bf968b452c058976a2a091ad34b28db"

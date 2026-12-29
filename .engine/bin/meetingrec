@@ -66,8 +66,8 @@ EXPECTED_BYTES_PER_SEC=32000
 # plausible wrong format is 22.05 kHz mono s16le at 44100 B/s (+38%), and the
 # common ones are multiples (2x stereo, 6x the 48 kHz float32 default).
 RATE_TOLERANCE_PCT=25
-# Inside that band, a track can still be losing audio. An unpatched ffmpeg
-# (Homebrew's) drops microphone buffers when the mic runs at 44.1 or 48 kHz (see
+# Inside that band, a track can still be losing audio. An ffmpeg older than 9.1
+# (from Homebrew, say) drops microphone buffers when the mic runs at 44.1 or 48 kHz (see
 # capture_progress in stop), and the file then grows at 89% to 93% of the full
 # rate: the right format, with pieces missing. Healthy tracks have read between
 # 100% and 107% here, never low, and a low reading is measured a second time

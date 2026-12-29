@@ -1,7 +1,7 @@
 # Builds ffmpeg at the version and build number pinned in .engine/config.example.sh and
 # publishes it as a release, so install.sh can download it instead of every Mac needing
 # Homebrew. The build itself is .engine/tools/build-ffmpeg.sh, which can also be run by
-# hand, and which applies the ffmpeg-*.patch files beside it.
+# hand, and which applies any ffmpeg-*.patch files beside it (there are none now).
 #
 # Run by hand: Actions → Build ffmpeg → Run workflow, on the branch that has the new
 # FFMPEG_VERSION or FFMPEG_BUILD. Then copy the SHA-256 from the run summary into
@@ -76,7 +76,7 @@ jobs:
           gh release create "${{ steps.pin.outputs.tag }}" "${files[@]}" \
             --target "$GITHUB_SHA" \
             --title "ffmpeg ${{ steps.pin.outputs.version }}, build ${{ steps.pin.outputs.build }}" \
-            --notes "A small ffmpeg built from [FFmpeg n${{ steps.pin.outputs.version }}](https://github.com/FFmpeg/FFmpeg/tree/n${{ steps.pin.outputs.version }}) for Apple silicon, macOS 14.2 or later, with only what meetingrec uses and no outside libraries. Its source is changed only by the .patch files attached here, each of which says at its top what it fixes. LGPL 2.1 or later: see LICENSE-ffmpeg.txt for the licence, the source and the exact build settings.
+            --notes "A small ffmpeg built from [FFmpeg n${{ steps.pin.outputs.version }}](https://github.com/FFmpeg/FFmpeg/tree/n${{ steps.pin.outputs.version }}) for Apple silicon, macOS 14.2 or later, with only what meetingrec uses and no outside libraries. Its source is unmodified, unless .patch files are attached here; each says at its top what it fixes. LGPL 2.1 or later: see LICENSE-ffmpeg.txt for the licence, the source and the exact build settings.
 
           SHA-256 of \`ffmpeg\`: \`$sum\`
 

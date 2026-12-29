@@ -108,19 +108,18 @@ def capture_progress(log, bytes_per_sec):
     On a healthy track they stay equal. When buffers go missing they part, and
     the gap between them is exactly the audio that was lost up to that point.
 
-    They do go missing. FFmpeg's avfoundation input keeps one audio buffer: a
-    new one replaces the last whether or not it was read, and ffmpeg looks every
-    10 ms or so. A mic at 24 kHz hands over a buffer every 21 ms and loses
-    nothing. At 48 kHz (AirPods in their 48 kHz mode) it is every 10.7 ms, and
+    They can go missing. Before 9.1, FFmpeg's avfoundation input kept one audio
+    buffer: a new one replaced the last whether or not it was read, and ffmpeg
+    looked every 10 ms or so. A mic at 24 kHz hands over a buffer every 21 ms and
+    loses nothing. At 48 kHz (AirPods in their 48 kHz mode) it is every 10.7 ms, and
     about one buffer in nine is overwritten; at 44.1 kHz (a MacBook Air's own
     mic) every 11.6 ms, and about one in fourteen. Nothing is logged, and time=
     keeps pace with the wall clock throughout. Measured on a 32-minute call:
     1720 s of audio for 1944 s captured.
 
-    meetingrec's own ffmpeg is built with a patch that queues the buffers
-    (.engine/tools/ffmpeg-avfoundation-audio-queue.patch), so it should lose
-    nothing. This stays for Homebrew's ffmpeg, which has no such patch, and for
-    whatever else loses audio one day.
+    From 9.1, which meetingrec pins, a new buffer waits until the last one has
+    been read, so nothing should be lost. This stays for an older ffmpeg from
+    Homebrew, and for whatever else loses audio one day.
 
     Also returns the mic's input sample rate, which is what decides it.
     """
